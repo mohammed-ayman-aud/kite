@@ -1,4 +1,4 @@
-//! AST optimisation pass: constant folding, algebraic identities, and
+//! AST optimization pass: constant folding, algebraic identities, and
 //! dead-branch elimination. Runs after type checking.
 //!
 //! Integer arithmetic wraps (two's complement), matching the generated code.

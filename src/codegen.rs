@@ -30,7 +30,7 @@ pub fn generate(prog: &Program, opts: &Options) -> String {
     if opts.optimize { peephole(&g.out) } else { g.out }
 }
 
-/// Line-level peephole optimiser over the emitted assembly:
+/// Line-level peephole optimizer over the emitted assembly:
 ///  * `pushq A; popq B`  ->  `movq A, B` (or nothing when A == B)
 ///  * `jmp L` immediately followed by `L:`  ->  dropped
 fn peephole(asm: &str) -> String {
@@ -259,7 +259,7 @@ impl<'a> Gen<'a> {
     fn jump(&mut self, cond: &Expr, target: &str, when: bool) {
         use BinOp::*;
         // && and || always compile to jumps (short-circuit semantics); the
-        // remaining cases are optimisations.
+        // remaining cases are optimizations.
         let fuse = self.opts.optimize || matches!(cond.kind, ExprKind::Binary(And | Or, ..));
         if fuse {
             match &cond.kind {

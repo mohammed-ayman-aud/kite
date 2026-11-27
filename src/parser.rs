@@ -99,7 +99,7 @@ impl Parser {
                 let mutable = self.next().tok == Tok::Var;
                 let (name, _) = self.ident("variable name")?;
                 let ty = if self.eat(&Tok::Colon) { Some(self.ty()?) } else { None };
-                self.expect(Tok::Assign, "`=` (variables must be initialised)")?;
+                self.expect(Tok::Assign, "`=` (variables must be initialized)")?;
                 let init = self.expr()?;
                 self.expect(Tok::Semi, "`;`")?;
                 Ok(Stmt::Let { name, mutable, ty, init, pos })

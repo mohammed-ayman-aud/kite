@@ -103,7 +103,7 @@ impl<'a> Checker<'a> {
                 let t = self.expr(init)?;
                 if t == Type::Void { return Err(CompileError::new(init.pos, "cannot store the result of a function that returns nothing")); }
                 if let Some(want) = ty {
-                    if *want != t { return Err(CompileError::new(*pos, format!("`{name}` is declared `{want}` but initialised with `{t}`"))); }
+                    if *want != t { return Err(CompileError::new(*pos, format!("`{name}` is declared `{want}` but initialized with `{t}`"))); }
                 }
                 self.scopes.last_mut().unwrap().insert(name.clone(), (t, *mutable));
             }

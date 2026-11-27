@@ -1,6 +1,6 @@
 //! kitec: compiler for Kite, a small statically typed language, to x86-64.
 //!
-//! Pipeline: lex -> parse -> type check -> optimise (AST) -> x86-64 asm -> cc (assemble + link).
+//! Pipeline: lex -> parse -> type check -> optimize (AST) -> x86-64 asm -> cc (assemble + link).
 
 mod ast;
 mod check;
@@ -16,7 +16,7 @@ use std::process::{exit, Command};
 const USAGE: &str = "usage: kitec <file.kite> [-o out] [-S] [-O0] [--run]
   -o out   output executable (default: file name without extension)
   -S       write assembly (out.s) and stop
-  -O0      disable the optimiser
+  -O0      disable the optimizer
   --run    run the program after compiling";
 
 pub fn compile(src: &str, optimize: bool) -> Result<String, error::CompileError> {
