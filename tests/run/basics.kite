@@ -1,0 +1,43 @@
+fn fib(n: int) -> int {
+    if n < 2 { return n; }
+    return fib(n - 1) + fib(n - 2);
+}
+
+fn gcd(a: int, b: int) -> int {
+    while b != 0 {
+        let t = a % b;
+        a_unused(t);
+        return gcd(b, t);
+    }
+    return a;
+}
+
+fn a_unused(x: int) {}
+
+fn six(a: int, b: int, c: int, d: int, e: int, f: int) -> int {
+    return a * 100000 + b * 10000 + c * 1000 + d * 100 + e * 10 + f;
+}
+
+fn main() -> int {
+    print(fib(20));
+    print(gcd(1071, 462));
+    print(six(1, 2, 3, 4, 5, 6));
+    print(-7 / 2);
+    print(-7 % 2);
+    print(7 - 3 - 2);
+    print(2 * 3 + 4 * 5);
+    print(1 < 2 && 3 > 4 || !false);
+    print(9223372036854775807);
+    var x = 10;
+    x += 5;
+    x -= 3;
+    print(x);
+    {
+        let x = 99; // shadowing
+        print(x);
+    }
+    print(x);
+    prints("chars: ");
+    putc('o'); putc('k'); putc('\n');
+    return 0;
+}

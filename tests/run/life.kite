@@ -1,0 +1,42 @@
+// Conway's Game of Life on a wrapping 40x20 board,
+// seeded by a tiny PRNG and printed every 10 generations.
+fn idx(r: int, c: int) -> int { return ((r + 20) % 20) * 40 + (c + 40) % 40; }
+
+fn step(cur: [int], nxt: [int]) {
+    for r in 0..20 {
+        for c in 0..40 {
+            var n = 0;
+            for dr in -1..2 {
+                for dc in -1..2 {
+                    if dr != 0 || dc != 0 { n += cur[idx(r + dr, c + dc)]; }
+                }
+            }
+            let alive = cur[idx(r, c)] == 1;
+            if n == 3 || (alive && n == 2) { nxt[idx(r, c)] = 1; } else { nxt[idx(r, c)] = 0; }
+        }
+    }
+}
+
+fn show(b: [int], gen: int) {
+    prints("generation "); print(gen);
+    for r in 0..20 {
+        for c in 0..40 { if b[idx(r, c)] == 1 { putc('#'); } else { putc('.'); } }
+        putc('\n');
+    }
+}
+
+fn main() {
+    var a = array(800);
+    var b = array(800);
+    var seed = 88172645463325252;
+    for i in 0..800 {
+        // 64-bit LCG (Kite has no bit operators); integer overflow wraps
+        seed = seed * 6364136223846793005 + 1442695040888963407;
+        if (seed / 4294967296) % 4 == 0 { a[i] = 1; }
+    }
+    for g in 0..31 {
+        if g % 10 == 0 { show(a, g); }
+        step(a, b);
+        let t = a; a = b; b = t;
+    }
+}

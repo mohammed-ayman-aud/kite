@@ -1,0 +1,30 @@
+// ASCII Mandelbrot set in 16.16 fixed point (Kite has no floats).
+fn mandel(cx: int, cy: int, max_iter: int) -> int {
+    var x = 0;
+    var y = 0;
+    var i = 0;
+    while i < max_iter {
+        let x2 = x * x / 65536;
+        let y2 = y * y / 65536;
+        if x2 + y2 > 4 * 65536 { return i; }
+        y = 2 * x * y / 65536 + cy;
+        x = x2 - y2 + cx;
+        i += 1;
+    }
+    return max_iter;
+}
+
+fn main() {
+    let shades = array(10);
+    shades[0] = ' '; shades[1] = '.'; shades[2] = ':'; shades[3] = '-'; shades[4] = '=';
+    shades[5] = '+'; shades[6] = '*'; shades[7] = '#'; shades[8] = '%'; shades[9] = '@';
+    for row in 0..24 {
+        for col in 0..78 {
+            let cx = -2 * 65536 + col * 3 * 65536 / 78;
+            let cy = -65536 - 16384 + row * 5 * 65536 / 48;
+            let it = mandel(cx, cy, 200);
+            if it == 200 { putc('@'); } else { putc(shades[it % 9]); }
+        }
+        putc('\n');
+    }
+}

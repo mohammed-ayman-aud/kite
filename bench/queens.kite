@@ -1,0 +1,11 @@
+fn ok(q: [int], row: int, col: int) -> bool {
+    for r in 0..row { let c = q[r]; if c == col || c - col == row - r || col - c == row - r { return false; } }
+    return true;
+}
+fn solve(q: [int], row: int, n: int) -> int {
+    if row == n { return 1; }
+    var count = 0;
+    for col in 0..n { if ok(q, row, col) { q[row] = col; count += solve(q, row + 1, n); } }
+    return count;
+}
+fn main() { print(solve(array(12), 0, 12)); }

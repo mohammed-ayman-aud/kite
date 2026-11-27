@@ -1,0 +1,2 @@
+// error: `if` condition must be `bool`, but this is `int`
+fn main() { if 1 { print(1); } }

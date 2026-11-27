@@ -1,0 +1,39 @@
+fn sum(a: [int]) -> int {
+    var s = 0;
+    for i in 0..len(a) { s += a[i]; }
+    return s;
+}
+
+fn sieve(n: int) -> int {
+    let composite = array(n + 1);
+    var count = 0;
+    for i in 2..n + 1 {
+        if composite[i] == 0 {
+            count += 1;
+            var j = i * i;
+            while j <= n { composite[j] = 1; j += i; }
+        }
+    }
+    return count;
+}
+
+fn main() {
+    let a = array(10);
+    for i in 0..10 { a[i] = i * i; }
+    print(sum(a));
+    print(len(a));
+    print(sieve(100000));
+    // loops with break/continue
+    var n = 0;
+    for i in 0..100 {
+        if i % 2 == 0 { continue; }
+        if i > 20 { break; }
+        n += i;
+    }
+    print(n);
+    // nested && / || in conditions, short-circuit protects the index
+    let b = array(3);
+    var k = 5;
+    if k < len(b) && b[k] == 0 { print(1); } else { print(0); }
+    if k >= len(b) || b[k] == 0 { print(1); }
+}

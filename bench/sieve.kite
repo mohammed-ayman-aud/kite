@@ -1,0 +1,9 @@
+fn sieve(n: int) -> int {
+    let comp = array(n + 1);
+    var count = 0;
+    for i in 2..n + 1 {
+        if comp[i] == 0 { count += 1; var j = i * i; while j <= n { comp[j] = 1; j += i; } }
+    }
+    return count;
+}
+fn main() { var t = 0; for r in 0..10 { t += sieve(5000000); } print(t); }
